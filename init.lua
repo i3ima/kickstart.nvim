@@ -774,6 +774,15 @@ require('lazy').setup({
       --  So, we create new capabilities with blink.cmp, and then broadcast that to the servers.
       local capabilities = require('blink.cmp').get_lsp_capabilities()
 
+      local function get_python_path(workspace)
+        if vim.env.VIRTUAL_ENV then return vim.env.VIRTUAL_ENV .. '/bin/python' end
+
+        local venv_python = workspace .. '/.venv/bin/python'
+        if vim.fn.executable(venv_python) == 1 then return venv_python end
+
+        return vim.fn.exepath 'python3' or vim.fn.exepath 'python' or 'python'
+      end
+
       -- Enable the following language servers
       --  Feel free to add/remove any LSPs that you want here. They will automatically be installed.
       --  See `:help lsp-config` for information about keys and how to configure
@@ -793,17 +802,19 @@ require('lazy').setup({
         ['elixirls'] = {},
         pylsp = {},
 
-        lua_ls = {
-          -- cmd = { ... },
-          -- filetypes = { ... },
-          -- capabilities = {},
+        lua_ls = {},
+        pyright = {
+          before_init = function(_, config)
+            config.settings = config.settings or {}
+            config.settings.python = config.settings.python or {}
+            config.settings.python.pythonPath = get_python_path(config.root_dir)
+          end,
           settings = {
-            Lua = {
-              completion = {
-                callSnippet = 'Replace',
+            python = {
+              analysis = {
+                autoSearchPaths = true,
+                useLibraryCodeForTypes = true,
               },
-              -- You can toggle below to ignore Lua_LS's noisy `missing-fields` warnings
-              -- diagnostics = { disable = { 'missing-fields' } },
             },
           },
         },
@@ -818,7 +829,6 @@ require('lazy').setup({
       -- You can press `g?` for help in this menu.
       local ensure_installed = vim.tbl_keys(servers or {})
       vim.list_extend(ensure_installed, {
-        'lua_ls', -- Lua Language server
         'stylua', -- Used to format Lua code
         -- You can add other tools here that you want Mason to install
       })
@@ -853,7 +863,11 @@ require('lazy').setup({
           })
         end,
         settings = {
-          Lua = {},
+          Lua = {
+            completion = {
+              callSnippet = 'Replace',
+            },
+          },
         },
       })
       vim.lsp.enable 'lua_ls'
@@ -876,6 +890,7 @@ require('lazy').setup({
       format_on_save = false,
       formatters_by_ft = {
         lua = { 'stylua' },
+        xml = { 'xmllint' },
         -- Conform can also run multiple formatters sequentially
         -- python = { "isort", "black" },
         --
