@@ -1136,9 +1136,16 @@ require('lazy').setup({
         'heex',
       }
       require('nvim-treesitter').install(filetypes)
+
+      -- Languages where treesitter indent is unreliable
+      local no_ts_indent = { ruby = true, lua = true }
+
       vim.api.nvim_create_autocmd('FileType', {
         pattern = filetypes,
-        callback = function() vim.treesitter.start() end,
+        callback = function()
+          vim.treesitter.start()
+          if not no_ts_indent[vim.bo.filetype] then vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()" end
+        end,
       })
     end,
     build = ':TSUpdate',
