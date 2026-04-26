@@ -1071,18 +1071,36 @@ require('lazy').setup({
       -- - sr)'  - [S]urround [R]eplace [)] [']
       require('mini.surround').setup()
 
-      -- Simple and easy statusline.
-      --  You could remove this setup call if you don't like it,
-      --  and try some other statusline plugin
-      local statusline = require 'mini.statusline'
-      -- set use_icons to true if you have a Nerd Font
-      statusline.setup { use_icons = vim.g.have_nerd_font }
+      require('mini.move').setup()
 
-      -- You can configure sections in the statusline by overriding their
-      -- default behavior. For example, here we set the section for
-      -- cursor location to LINE:COLUMN
-      ---@diagnostic disable-next-line: duplicate-set-field
-      statusline.section_location = function() return '%2l:%-2v' end
+      local statusline = require 'mini.statusline'
+
+      -- set use_icons to true if you have a Nerd Font
+      statusline.setup {
+        use_icons = vim.g.have_nerd_font,
+        content = {
+          active = function()
+            local mode, mode_hl = statusline.section_mode { trunc_width = 120 }
+            local git = statusline.section_git { trunc_width = 40 }
+            local diag = statusline.section_diagnostics { trunc_width = 75 }
+            local fname = statusline.section_filename { trunc_width = 140 }
+            local finfo = statusline.section_fileinfo { trunc_width = 120 }
+            local loc = statusline.section_location { trunc_width = 75 }
+            local codex = package.loaded['codex'] and require('codex').status() or ''
+
+            return statusline.combine_groups {
+              { hl = mode_hl, strings = { mode } },
+              { hl = 'MiniStatuslineDevinfo', strings = { git, diag } },
+              '%<',
+              { hl = 'MiniStatuslineFilename', strings = { fname } },
+              { hl = 'MiniStatuslineFileinfo', strings = { finfo } },
+              '%=',
+              { hl = 'MiniStatuslineDevinfo', strings = { codex } },
+              { hl = mode_hl, strings = { loc } },
+            }
+          end,
+        },
+      }
 
       -- ... and there is more!
       --  Check out: https://github.com/nvim-mini/mini.nvim
