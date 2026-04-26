@@ -189,7 +189,7 @@ vim.diagnostic.config {
 
   -- Can switch between these as you prefer
   virtual_text = true, -- Text shows up at the end of the line
-  virtual_lines = false, -- Teest shows up underneath the line, with virtual lines
+  virtual_lines = false, -- Text shows up underneath the line, with virtual lines
 
   -- Auto open the float, so you can easily read the errors when jumping with `[d` and `]d`
   jump = { float = true },
@@ -242,7 +242,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   callback = function() vim.hl.on_yank() end,
 })
 
--- Copy relative path of current file to clipboard
+-- Copy absolute path of current file to clipboard
 vim.api.nvim_create_user_command('Cppath', function()
   local path = vim.fn.expand '%:p'
   vim.fn.setreg('+', path)
@@ -363,7 +363,7 @@ require('lazy').setup({
   --
 
   -- For easier bookmarking
-  { 'chentoast/marks.nvim', config = function() end },
+  { 'chentoast/marks.nvim', opts = {} },
 
   -- For easier session management
   {
@@ -412,7 +412,6 @@ require('lazy').setup({
     opts = {
       -- delay between pressing a key and opening which-key (milliseconds)
       delay = 0,
-      icons = { mappings = vim.g.have_nerd_font },
 
       -- Document existing key chains
       spec = {
@@ -1031,7 +1030,7 @@ require('lazy').setup({
       -- Load the colorscheme here.
       -- Like many other themes, this one has different styles, and you could load
       -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-      vim.cmd.colorscheme 'tokyonight-night'
+      -- vim.cmd.colorscheme 'tokyonight-night'
 
       -- You can configure highlights by doing something like:
       vim.cmd.hi 'Comment gui=none'
