@@ -938,6 +938,12 @@ require('lazy').setup({
     event = 'VimEnter',
     version = '1.*',
     dependencies = {
+      {
+        'saghen/blink.compat',
+        version = '2.*',
+        lazy = true,
+        opts = {},
+      },
       -- Snippet Engine
       {
         'L3MON4D3/LuaSnip',
