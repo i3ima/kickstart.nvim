@@ -917,19 +917,6 @@ require('lazy').setup({
       vim.keymap.set('n', '<leader>cD', function() vim.cmd.RustLsp 'debug' end, { desc = '[C]ode [D]ebug' })
 
       vim.keymap.set('n', '<leader>cu', function() require('dapui').toggle() end, { desc = '[C]ode [U]i (toggle debug UI)' })
-
-      vim.keymap.set('n', '<leader>ct', function()
-        vim.ui.input({ prompt = 'Arguments for test cmd ("scan" for scan, empty for rerun)' }, function(input)
-          print('INPUT: ' .. input)
-          if input == 'scan' then
-            vim.cmd.RustLsp { 'testables' }
-          elseif input:len() ~= 0 or input ~= '' then
-            vim.cmd.RustLsp { 'testables', input }
-          else
-            vim.cmd.RustLsp { 'testables', bang = true }
-          end
-        end)
-      end, { desc = '[C]ode [T]est' })
     end,
   },
 
