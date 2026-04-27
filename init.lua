@@ -1359,6 +1359,7 @@ require('lazy').setup({
       lazy = '💤 ',
     },
   },
+  lockfile = vim.fn.stdpath 'state' .. '/lazy/lazy-lock.json'
 })
 
 -- Set default colorscheme
