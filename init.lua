@@ -243,6 +243,18 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   callback = function() vim.hl.on_yank() end,
 })
 
+-- Auto-wipe terminal buffers when the shell exits
+vim.api.nvim_create_autocmd('TermClose', {
+  group = vim.api.nvim_create_augroup('auto-close-terminal', { clear = true }),
+  callback = function(args)
+    vim.schedule(function()
+      if vim.api.nvim_buf_is_valid(args.buf) then
+        vim.cmd('bdelete! ' .. args.buf)
+      end
+    end)
+  end,
+})
+
 -- Copy absolute path of current file to clipboard
 vim.api.nvim_create_user_command('Cppath', function()
   local path = vim.fn.expand '%:p'
