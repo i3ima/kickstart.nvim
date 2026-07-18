@@ -1329,7 +1329,6 @@ require('lazy').setup({
         end,
       })
     end,
-    build = ':TSUpdate',
   },
 
   {
