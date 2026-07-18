@@ -208,6 +208,7 @@ vim.keymap.set('t', '<C-n>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 -- Buffer keymaps
 vim.keymap.set('n', '<leader>bp', ':bprevious<CR>', { desc = 'Go to [P]revious [B]uffer' })
 vim.keymap.set('n', '<leader>bn', ':bnext<CR>', { desc = 'Go to [N]ext [B]uffer' })
+vim.keymap.set('n', '<leader>bd', '<cmd>bp | bd #<CR>', { desc = '[B]uffer [D]elete (keep window)' })
 
 -- TIP: Disable arrow keys in normal mode
 -- vim.keymap.set('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
