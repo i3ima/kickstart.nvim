@@ -295,6 +295,26 @@ rtp:prepend(lazypath)
 -- NOTE: Here is where you install your plugins.
 require('lazy').setup({
   {
+    'greggh/claude-code.nvim',
+    dependencies = {
+      'nvim-lua/plenary.nvim',
+    },
+    config = function() require('claude-code').setup({
+      window = {
+        split_ratio = 0.375,
+        position = "vertical botright",
+        enter_insert = false,
+        start_in_normal_mode = true
+      },
+      keymaps = {
+        toggle = {
+          normal = "<C-,>",
+          terminal = "<C-.>"
+        }
+      }
+    }) end,
+  },
+  {
     'chomosuke/typst-preview.nvim',
     lazy = false, -- or ft = 'typst'
     version = '1.*',
