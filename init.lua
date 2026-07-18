@@ -1149,6 +1149,16 @@ require('lazy').setup({
       signature = { enabled = true },
     },
   },
+
+  {
+    'felipefdl/warm-burnout',
+    priority = 1000,
+    config = function(plugin)
+      vim.opt.rtp:append(plugin.dir .. '/nvim')
+      vim.cmd.colorscheme 'warm-burnout-dark'
+    end,
+  },
+
   { -- You can easily change to a different colorscheme.
     -- Change the name of the colorscheme plugin below, and then
     -- change the command in the config to whatever the name of that colorscheme is.
@@ -1431,7 +1441,7 @@ require('lazy').setup({
 })
 
 -- Set default colorscheme
-vim.cmd.colorscheme 'tokyonight-night'
+-- vim.cmd.colorscheme 'warm-burnout-dark'
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
