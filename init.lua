@@ -328,6 +328,21 @@ require('lazy').setup({
     end,
   },
   {
+    'christoomey/vim-tmux-navigator',
+
+    -- Optional: avoid plugin creating maps if you want full control
+    init = function() vim.g.tmux_navigator_no_mappings = 1 end,
+
+    keys = {
+      { '<C-h>', '<cmd>TmuxNavigateLeft<CR>' },
+      { '<C-j>', '<cmd>TmuxNavigateDown<CR>' },
+      { '<C-k>', '<cmd>TmuxNavigateUp<CR>' },
+      { '<C-l>', '<cmd>TmuxNavigateRight<CR>' },
+      { '<C-\\>', '<cmd>TmuxNavigatePrevious<CR>' },
+    },
+  },
+
+  {
     'chomosuke/typst-preview.nvim',
     lazy = false, -- or ft = 'typst'
     version = '1.*',
