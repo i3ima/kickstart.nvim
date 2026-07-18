@@ -349,7 +349,7 @@ require('lazy').setup({
     opts = {}, -- lazy.nvim will implicitly calls `setup {}`
   },
 
-    -- NOTE: Plugins can be added via a link or github org/name. To run setup automatically, use `opts = {}`
+  -- NOTE: Plugins can be added via a link or github org/name. To run setup automatically, use `opts = {}`
   { 'NMAC427/guess-indent.nvim', opts = {} },
 
   -- To have a ranger util support
@@ -900,10 +900,9 @@ require('lazy').setup({
                 autoSearchPaths = true,
                 useLibraryCodeForTypes = true,
               },
-            }
-          }
+            },
+          },
         },
-
 
         stylua = {}, -- Used to format Lua code
 
@@ -1441,7 +1440,7 @@ require('lazy').setup({
       lazy = '💤 ',
     },
   },
-  lockfile = vim.fn.stdpath 'state' .. '/lazy/lazy-lock.json'
+  lockfile = vim.fn.stdpath 'state' .. '/lazy/lazy-lock.json',
 })
 
 -- Set default colorscheme
