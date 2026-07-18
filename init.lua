@@ -315,6 +315,19 @@ require('lazy').setup({
     }) end,
   },
   {
+    'vyfor/cord.nvim',
+    opts = function()
+      return {
+        display = {
+          theme = 'minecraft',
+        },
+        text = {
+          editing = '',
+        },
+      }
+    end,
+  },
+  {
     'chomosuke/typst-preview.nvim',
     lazy = false, -- or ft = 'typst'
     version = '1.*',
