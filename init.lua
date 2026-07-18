@@ -255,6 +255,13 @@ vim.api.nvim_create_autocmd('TermClose', {
   end,
 })
 
+vim.api.nvim_create_autocmd({ 'BufWinEnter', 'BufEnter' }, {
+  desc = 'Keep line numbers on for normal file buffers',
+  callback = function()
+    if vim.bo.buftype == '' then vim.wo.number = true end
+  end,
+})
+
 -- Copy absolute path of current file to clipboard
 vim.api.nvim_create_user_command('Cppath', function()
   local path = vim.fn.expand '%:p'
