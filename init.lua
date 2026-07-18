@@ -1368,7 +1368,12 @@ require('lazy').setup({
     config = function()
       ---@type opencode.Opts
       vim.g.opencode_opts = {
-        lsp = { enabled = true },
+        lsp = {
+          enabled = true,
+          handlers = {
+            hover = { enabled = false },
+          },
+        },
       }
 
       vim.o.autoread = true -- Required for `opts.events.reload`
