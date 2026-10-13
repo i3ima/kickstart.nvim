@@ -277,6 +277,20 @@ do
     end,
   })
 
+  vim.api.nvim_create_autocmd('TermOpen', {
+    group = vim.api.nvim_create_augroup('terminal-unwrap-yank', { clear = true }),
+    callback = function(args)
+      vim.keymap.set('x', '<leader>y', function()
+        vim.cmd 'normal! "vy'
+        local text = vim.fn.getreg 'v'
+        local unwrapped = (text:gsub('[ \t]+\n', '\n'):gsub('\n', ''))
+        vim.fn.setreg('+', unwrapped)
+        vim.fn.setreg('"', unwrapped)
+        vim.notify(('Yanked %d chars (unwrapped)'):format(#unwrapped))
+      end, { buffer = args.buf, desc = '[Y]ank selection (unwrap pty newlines)' })
+    end,
+  })
+
   vim.api.nvim_create_autocmd({ 'BufWinEnter', 'BufEnter' }, {
     desc = 'Keep line numbers on for normal file buffers',
     callback = function()
@@ -480,7 +494,8 @@ do
   -- change the command under that to load whatever the name of that colorscheme is.
   --
   -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
-  vim.pack.add { gh 'felipefdl/warm-burnout' }
+  -- Personal fork with a fix for near-invisible active-tab contrast.
+  vim.pack.add { { src = gh 'i3ima/warm-burnout', version = 'fix/neovim-tabpage-contrast' } }
   local warm_burnout = vim.pack.get({ 'warm-burnout' })[1]
   if warm_burnout then vim.opt.rtp:append(warm_burnout.path .. '/nvim') end
 
@@ -961,7 +976,7 @@ do
   -- [[ Formatting ]]
   vim.pack.add { gh 'stevearc/conform.nvim' }
   require('conform').setup {
-    notify_on_error = false,
+    notify_on_error = true,
     format_on_save = function(bufnr)
       -- You can specify filetypes to autoformat on save here:
       local enabled_filetypes = {
@@ -979,12 +994,12 @@ do
     },
     -- You can also specify external formatters in here.
     formatters_by_ft = {
-      -- rust = { 'rustfmt' },
-      -- Conform can also run multiple formatters sequentially
-      -- python = { "isort", "black" },
-      --
-      -- You can use 'stop_after_first' to run the first available formatter from the list
-      -- javascript = { "prettierd", "prettier", stop_after_first = true },
+      lua = { 'stylua' },
+      json = { 'prettier' },
+      yaml = { 'prettier' },
+      markdown = { 'prettier' },
+      python = { 'ruff_format' },
+      go = { 'goimports', 'gofmt' },
     },
   }
 

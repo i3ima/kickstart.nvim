@@ -51,3 +51,21 @@ vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWritePost', 'InsertLeave' }, {
     if vim.bo.modifiable then lint.try_lint() end
   end,
 })
+vim.api.nvim_create_autocmd('FileType', {
+  group = lint_augroup,
+  pattern = 'markdown',
+  callback = function(args)
+    local bufnr = args.buf
+    vim.diagnostic.enable(false, { bufnr = bufnr })
+    vim.api.nvim_create_autocmd('InsertEnter', {
+      group = lint_augroup,
+      buffer = bufnr,
+      callback = function() vim.diagnostic.enable(true, { bufnr = bufnr }) end,
+    })
+    vim.api.nvim_create_autocmd('InsertLeave', {
+      group = lint_augroup,
+      buffer = bufnr,
+      callback = function() vim.diagnostic.enable(false, { bufnr = bufnr }) end,
+    })
+  end,
+})
