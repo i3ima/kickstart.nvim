@@ -1329,8 +1329,19 @@ do
   vim.keymap.set({ 'n', 'x' }, 'go', function() return require('opencode').operator '@this ' end, { desc = 'Add range to opencode', expr = true })
   vim.keymap.set('n', 'goo', function() return require('opencode').operator '@this ' .. '_' end, { desc = 'Add line to opencode', expr = true })
 
-  vim.keymap.set('n', '<S-C-u>', function() require('opencode').command 'session.half.page.up' end, { desc = 'Scroll opencode up' })
-  vim.keymap.set('n', '<S-C-d>', function() require('opencode').command 'session.half.page.down' end, { desc = 'Scroll opencode down' })
+  -- NOTE: In most terminals <C-d>/<C-u> and <S-C-d>/<S-C-u> send identical bytes,
+  -- so a global <S-C-d> mapping also fires on a plain <C-d>. That hijacked <C-d>
+  -- in every buffer (most visibly the claude-code terminal, which starts in normal
+  -- mode) and errored because no opencode server was running. Scope these scroll
+  -- maps to opencode's own `term://opencode` buffer instead of mapping globally.
+  vim.api.nvim_create_autocmd('TermOpen', {
+    group = vim.api.nvim_create_augroup('opencode-scroll-maps', { clear = true }),
+    callback = function(args)
+      if not vim.api.nvim_buf_get_name(args.buf):match 'term://.*opencode' then return end
+      vim.keymap.set({ 'n', 't' }, '<C-u>', function() require('opencode').command 'session.half.page.up' end, { buffer = args.buf, desc = 'Scroll opencode up' })
+      vim.keymap.set({ 'n', 't' }, '<C-d>', function() require('opencode').command 'session.half.page.down' end, { buffer = args.buf, desc = 'Scroll opencode down' })
+    end,
+  })
 
   vim.keymap.set('n', '+', '<C-a>', { desc = 'Increment under cursor', noremap = true })
   vim.keymap.set('n', '-', '<C-x>', { desc = 'Decrement under cursor', noremap = true })
